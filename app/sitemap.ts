@@ -3,7 +3,6 @@ import { getSiteUrl } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
-  const lastModified = new Date();
 
   const paths = [
     "/",
@@ -25,7 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return paths.map((path) => ({
     url: path === "/" ? baseUrl : `${baseUrl}${path}`,
-    lastModified,
     changeFrequency: path === "/listings" ? "daily" : "weekly",
     priority: path === "/" ? 1 : 0.8,
   }));
