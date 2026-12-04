@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NeighborhoodLinks } from "@/components/site/NeighborhoodLinks";
 import { PageShell } from "@/components/site/PageShell";
 import { RealScoutWidget } from "@/components/site/RealScoutWidget";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -51,6 +52,7 @@ export default function HendersonOpenHousesWeekendPage() {
         </div>
 
         <RealScoutWidget kind="listings" className="min-h-[520px] mb-10" />
+        <NeighborhoodLinks />
 
         <p className="text-sm text-slate-500">
           Las Vegas valley tours:{" "}

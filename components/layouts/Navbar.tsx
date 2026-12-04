@@ -16,6 +16,7 @@ const mainLinks = [
 ];
 
 const neighborhoodLinks = [
+  { href: "/neighborhoods", label: "All neighborhood guides" },
   { href: "/neighborhoods/green-valley", label: "Green Valley" },
   { href: "/neighborhoods/anthem", label: "Anthem" },
   { href: "/neighborhoods/inspirada", label: "Inspirada" },

@@ -1,11 +1,10 @@
 import { NeighborhoodOpenHousePage } from "@/components/site/NeighborhoodOpenHousePage";
-import { pageMetadata } from "@/lib/page-metadata";
+import { neighborhoodMetadata } from "@/lib/story-schema";
 
-export const metadata = pageMetadata({
+export const metadata = neighborhoodMetadata("anthem", {
   title: "Anthem Open Houses This Weekend | Henderson NV",
   description:
     "Anthem Henderson open houses this weekend across villages and golf communities. Browse live listings and plan your tour.",
-  path: "/neighborhoods/anthem",
   keywords: ["Anthem open houses", "Anthem Henderson open house"],
 });
 
@@ -14,7 +13,6 @@ export default function AnthemOpenHousesPage() {
     <NeighborhoodOpenHousePage
       slug="anthem"
       title="Anthem open houses this weekend"
-      description="Weekend open houses in Anthem, Henderson NV."
       intro="Anthem spans multiple villages in southern Henderson. Guard-gated sections may require agent registration—confirm access before you arrive."
       touringTips={[
         "Note which village you are in; street patterns and amenities differ across Anthem.",

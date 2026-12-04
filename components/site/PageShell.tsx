@@ -1,7 +1,7 @@
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import { JsonLd } from "./JsonLd";
-import { localBusinessJsonLd, realEstateAgentJsonLd } from "@/lib/json-ld";
+import { localBusinessJsonLd, realEstateAgentJsonLd, websiteJsonLd } from "@/lib/json-ld";
 
 type PageShellProps = {
   children: React.ReactNode;
@@ -18,6 +18,7 @@ export function PageShell({
     <>
       {includeGlobalSchema && (
         <>
+          <JsonLd data={websiteJsonLd()} />
           <JsonLd data={realEstateAgentJsonLd()} />
           <JsonLd data={localBusinessJsonLd()} />
         </>

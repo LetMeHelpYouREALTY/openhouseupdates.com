@@ -1,6 +1,20 @@
 import { agentInfo, officeInfo, siteConfig } from "./site-config";
 import { getPhoneDisplay } from "./contact";
+import { socialImageUrl } from "./social-image";
 import { getCanonicalUrl, getSiteUrl } from "./site-url";
+
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${getSiteUrl()}/#website`,
+    url: getSiteUrl(),
+    name: siteConfig.name,
+    description: siteConfig.description,
+    inLanguage: "en-US",
+    publisher: { "@id": `${getSiteUrl()}/#agent` },
+  };
+}
 
 export function realEstateAgentJsonLd() {
   const base: Record<string, unknown> = {
@@ -37,7 +51,7 @@ export function localBusinessJsonLd() {
     name: `${agentInfo.name} — ${siteConfig.name}`,
     description: siteConfig.description,
     url: getSiteUrl(),
-    image: `${getSiteUrl()}/images/agent/dr-jan-duffy.jpg`,
+    image: socialImageUrl(),
     address: {
       "@type": "PostalAddress",
       streetAddress: officeInfo.address.street,

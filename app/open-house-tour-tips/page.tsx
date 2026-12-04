@@ -1,14 +1,17 @@
 import Link from "next/link";
 import { PageShell } from "@/components/site/PageShell";
 import { pageMetadata } from "@/lib/page-metadata";
+import { basicPageJsonLd } from "@/lib/page-schema";
 
-export const metadata = pageMetadata({
+const page = {
   title: "Henderson Open House Tour Tips | Dr. Jan Duffy",
   description:
     "Practical tips for touring Henderson open houses this weekend—planning routes, questions to ask, and how to compare Green Valley, Anthem, Inspirada, Cadence, and MacDonald Ranch stops.",
   path: "/open-house-tour-tips",
   keywords: ["Henderson open house tips", "weekend home tour Henderson"],
-});
+};
+
+export const metadata = pageMetadata(page);
 
 const tips = [
   "Map three to five homes per half-day; Henderson spreads east to west—cluster by neighborhood.",
@@ -21,7 +24,7 @@ const tips = [
 
 export default function OpenHouseTourTipsPage() {
   return (
-    <PageShell includeGlobalSchema={false}>
+    <PageShell includeGlobalSchema={false} extraJsonLd={basicPageJsonLd({ ...page })}>
       <div className="container mx-auto px-4 pb-16 max-w-3xl">
         <h1 className="text-4xl font-bold text-slate-900 mb-4">Open house tour tips</h1>
         <p className="text-lg text-slate-600 mb-8">

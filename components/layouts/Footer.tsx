@@ -8,6 +8,7 @@ const footerLinks = [
   { href: "/buyers", label: "Buyer guide" },
   { href: "/home-valuation", label: "Home value" },
   { href: "/new-construction", label: "New construction" },
+  { href: "/neighborhoods", label: "Neighborhood guides" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];

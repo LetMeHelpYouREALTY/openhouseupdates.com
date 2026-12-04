@@ -1,21 +1,24 @@
 import { PageShell } from "@/components/site/PageShell";
 import CalendlyWidget from "@/components/calendly/CalendlyWidget";
 import { LeadCaptureForm } from "@/components/forms/LeadCaptureForm";
-import { agentInfo, officeInfo, siteConfig } from "@/lib/site-config";
+import { agentInfo, siteConfig } from "@/lib/site-config";
 import { pageMetadata } from "@/lib/page-metadata";
-import { MapPin, Mail } from "lucide-react";
+import { basicPageJsonLd } from "@/lib/page-schema";
+import { Mail } from "lucide-react";
 
-export const metadata = pageMetadata({
+const page = {
   title: "Contact Dr. Jan Duffy | Henderson Open Houses",
   description:
     "Schedule a Henderson showing or ask about this weekend's open houses. Contact form and Calendly scheduling—no phone required.",
   path: "/contact",
   keywords: ["contact Dr. Jan Duffy Henderson", "schedule Henderson showing"],
-});
+};
+
+export const metadata = pageMetadata(page);
 
 export default function ContactPage() {
   return (
-    <PageShell includeGlobalSchema={false}>
+    <PageShell includeGlobalSchema={false} extraJsonLd={basicPageJsonLd({ ...page, type: "ContactPage" })}>
       <div className="container mx-auto px-4 pb-16">
         <div className="max-w-3xl mx-auto text-center mb-12">
           <h1 className="text-4xl font-bold text-slate-900 mb-4">Contact &amp; scheduling</h1>
@@ -39,10 +42,6 @@ export default function ContactPage() {
             <CalendlyWidget url={siteConfig.calendlyUrl} />
             <div className="mt-8 space-y-4 text-slate-700">
               <p className="font-semibold text-slate-900">{agentInfo.name}</p>
-              <p className="flex items-start gap-2">
-                <MapPin className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
-                <span>{officeInfo.address.full}</span>
-              </p>
               <p className="flex items-center gap-2">
                 <Mail className="h-5 w-5 text-blue-600 shrink-0" />
                 <a href={`mailto:${agentInfo.email}`} className="text-blue-600 hover:underline">

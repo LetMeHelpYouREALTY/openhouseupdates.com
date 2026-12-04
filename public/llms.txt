@@ -12,6 +12,7 @@
 - Key pages:
   - /henderson-open-houses-this-weekend
   - /listings
+  - /neighborhoods (hub: mapped guides to all five areas)
   - /neighborhoods/green-valley
   - /neighborhoods/anthem
   - /neighborhoods/inspirada
@@ -23,3 +24,15 @@
   - /home-valuation
   - /faq
   - /about
+
+## Neighborhood guides (Henderson, NV)
+
+Each guide lists mapped landmarks with coordinates, an FAQ, and live listings. Content is marked up with schema.org Place, ItemList, FAQPage, and BreadcrumbList.
+
+- Green Valley (36.0420, -115.0822): https://www.openhouseupdates.com/neighborhoods/green-valley
+- Anthem (35.9545, -115.0933): https://www.openhouseupdates.com/neighborhoods/anthem
+- Inspirada (35.9403, -115.1330): https://www.openhouseupdates.com/neighborhoods/inspirada
+- Cadence (36.0604, -114.9778): https://www.openhouseupdates.com/neighborhoods/cadence
+- MacDonald Ranch (36.0022, -115.0653): https://www.openhouseupdates.com/neighborhoods/macdonald-ranch
+
+Open-house times change weekly and come from the MLS; confirm with the listing agent.

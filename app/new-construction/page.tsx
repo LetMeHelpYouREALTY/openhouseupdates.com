@@ -2,19 +2,22 @@ import Link from "next/link";
 import { PageShell } from "@/components/site/PageShell";
 import { RealScoutWidget } from "@/components/site/RealScoutWidget";
 import { pageMetadata } from "@/lib/page-metadata";
+import { basicPageJsonLd } from "@/lib/page-schema";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata = pageMetadata({
+const page = {
   title: "Henderson New Construction Model Homes | Cadence & Inspirada",
   description:
     "Explore new construction and model homes in Henderson NV, including Cadence and Inspirada builders. Ask for current pricing, incentives, and model home open hours.",
   path: "/new-construction",
   keywords: ["Cadence Henderson model homes", "Inspirada new construction", "Henderson model homes"],
-});
+};
+
+export const metadata = pageMetadata(page);
 
 export default function NewConstructionPage() {
   return (
-    <PageShell includeGlobalSchema={false}>
+    <PageShell includeGlobalSchema={false} extraJsonLd={basicPageJsonLd({ ...page })}>
       <div className="container mx-auto px-4 pb-16 max-w-4xl">
         <h1 className="text-4xl font-bold text-slate-900 mb-4">
           New construction model homes in Henderson

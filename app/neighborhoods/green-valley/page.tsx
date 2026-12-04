@@ -1,11 +1,10 @@
 import { NeighborhoodOpenHousePage } from "@/components/site/NeighborhoodOpenHousePage";
-import { pageMetadata } from "@/lib/page-metadata";
+import { neighborhoodMetadata } from "@/lib/story-schema";
 
-export const metadata = pageMetadata({
+export const metadata = neighborhoodMetadata("green-valley", {
   title: "Green Valley Open Houses This Weekend | Henderson NV",
   description:
     "Green Valley Henderson open houses this weekend—tour established villages near The District and mature parks. Live listings and tour tips.",
-  path: "/neighborhoods/green-valley",
   keywords: ["Green Valley open houses", "Green Valley Henderson open house"],
 });
 
@@ -14,7 +13,6 @@ export default function GreenValleyOpenHousesPage() {
     <NeighborhoodOpenHousePage
       slug="green-valley"
       title="Green Valley open houses this weekend"
-      description="Weekend open houses in Green Valley and Green Valley Ranch, Henderson NV."
       intro="Green Valley pairs established streets with retail and parks. Many resale listings publish Saturday or Sunday open-house windows—cluster stops near The District or Paseo Verde Park to save time."
       touringTips={[
         "Parking can fill near popular retail corridors—arrive early on Sunday afternoons.",

@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { STORIES_LAST_UPDATED } from "@/lib/neighborhood-stories";
 import { getSiteUrl } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/faq",
     "/about",
     "/contact",
+    "/neighborhoods",
     "/neighborhoods/green-valley",
     "/neighborhoods/anthem",
     "/neighborhoods/inspirada",
@@ -24,6 +26,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return paths.map((path) => ({
     url: path === "/" ? baseUrl : `${baseUrl}${path}`,
+    ...(path.startsWith("/neighborhoods")
+      ? { lastModified: STORIES_LAST_UPDATED }
+      : {}),
     changeFrequency: path === "/listings" ? "daily" : "weekly",
     priority: path === "/" ? 1 : 0.8,
   }));
