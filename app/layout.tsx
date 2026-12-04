@@ -5,13 +5,18 @@ import { Analytics } from "@vercel/analytics/react";
 import Script from "next/script";
 import { pageMetadata } from "@/lib/page-metadata";
 import { siteConfig } from "@/lib/site-config";
+import { getSiteUrl } from "@/lib/site-url";
 
-export const metadata: Metadata = pageMetadata({
-  title: siteConfig.defaultTitle,
-  description: siteConfig.description,
-  path: "/",
-  keywords: [siteConfig.primaryKeyword, ...siteConfig.secondaryKeywords],
-});
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: siteConfig.defaultTitle,
+    description: siteConfig.description,
+    path: "/",
+    keywords: [siteConfig.primaryKeyword, ...siteConfig.secondaryKeywords],
+  }),
+  metadataBase: new URL(getSiteUrl()),
+  formatDetection: { telephone: false },
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

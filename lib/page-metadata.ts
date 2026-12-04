@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { getCanonicalUrl } from "./site-url";
+import { SOCIAL_IMAGE_ALT, socialImageUrl } from "./social-image";
+import { siteConfig } from "./site-config";
 
 type PageMetaInput = {
   title: string;
@@ -28,6 +30,17 @@ export function pageMetadata({
       description,
       url: canonical,
       type: "website",
+      siteName: siteConfig.name,
+      locale: "en_US",
+      images: [
+        { url: socialImageUrl(), width: 1200, height: 630, alt: SOCIAL_IMAGE_ALT },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [socialImageUrl()],
     },
     ...(other ? { other } : {}),
   };
