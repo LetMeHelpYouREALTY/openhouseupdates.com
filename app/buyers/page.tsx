@@ -1,18 +1,21 @@
 import Link from "next/link";
 import { PageShell } from "@/components/site/PageShell";
 import { pageMetadata } from "@/lib/page-metadata";
+import { basicPageJsonLd } from "@/lib/page-schema";
 
-export const metadata = pageMetadata({
+const page = {
   title: "Henderson Home Buyer Guide | Open House Buyers",
   description:
     "Buyer guide for touring Henderson open houses—financing prep, offer basics, and how to compare neighborhoods from Green Valley to MacDonald Ranch.",
   path: "/buyers",
   keywords: ["Henderson home buyer guide", "buying a home Henderson NV"],
-});
+};
+
+export const metadata = pageMetadata(page);
 
 export default function BuyersGuidePage() {
   return (
-    <PageShell includeGlobalSchema={false}>
+    <PageShell includeGlobalSchema={false} extraJsonLd={basicPageJsonLd({ ...page })}>
       <div className="container mx-auto px-4 pb-16 max-w-3xl">
         <h1 className="text-4xl font-bold text-slate-900 mb-4">Henderson buyer guide</h1>
         <p className="text-lg text-slate-600 mb-8">
