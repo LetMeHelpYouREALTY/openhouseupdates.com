@@ -1,11 +1,10 @@
 import { NeighborhoodOpenHousePage } from "@/components/site/NeighborhoodOpenHousePage";
-import { pageMetadata } from "@/lib/page-metadata";
+import { neighborhoodMetadata } from "@/lib/story-schema";
 
-export const metadata = pageMetadata({
+export const metadata = neighborhoodMetadata("inspirada", {
   title: "Inspirada Open Houses This Weekend | Henderson NV",
   description:
     "Inspirada Henderson open houses and new construction tours. Live MLS search and weekend planning tips.",
-  path: "/neighborhoods/inspirada",
   keywords: ["Inspirada open houses", "Inspirada Henderson homes"],
 });
 
@@ -14,7 +13,6 @@ export default function InspiradaOpenHousesPage() {
     <NeighborhoodOpenHousePage
       slug="inspirada"
       title="Inspirada open houses this weekend"
-      description="Weekend open houses in Inspirada, Henderson NV."
       intro="Inspirada mixes resale homes with active builder phases. Model homes may run separate hours from MLS open houses—check both when you plan your route."
       touringTips={[
         "Trail and park access varies by village—walk the paths near any home you like.",

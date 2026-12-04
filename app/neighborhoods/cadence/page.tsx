@@ -1,11 +1,10 @@
 import { NeighborhoodOpenHousePage } from "@/components/site/NeighborhoodOpenHousePage";
-import { pageMetadata } from "@/lib/page-metadata";
+import { neighborhoodMetadata } from "@/lib/story-schema";
 
-export const metadata = pageMetadata({
+export const metadata = neighborhoodMetadata("cadence", {
   title: "Cadence Open Houses & Model Homes | Henderson NV",
   description:
     "Cadence Henderson open houses and model home hours. Eastern Henderson new construction with Central Park events—ask for current pricing.",
-  path: "/neighborhoods/cadence",
   keywords: ["Cadence Henderson model homes", "Cadence open houses"],
 });
 
@@ -14,7 +13,6 @@ export default function CadenceOpenHousesPage() {
     <NeighborhoodOpenHousePage
       slug="cadence"
       title="Cadence open houses & model homes"
-      description="Weekend tours in Cadence, Henderson NV."
       intro="Cadence is a newer Henderson master plan with builder models and resale inventory. Weekend traffic often clusters around Central Park—plan driving routes east from the 215."
       touringTips={[
         "Builder models may require sign-in; bring ID and arrive before posted closing time.",

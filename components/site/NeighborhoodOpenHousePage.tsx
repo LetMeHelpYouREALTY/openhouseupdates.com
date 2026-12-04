@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { PageShell } from "./PageShell";
 import { RealScoutWidget } from "./RealScoutWidget";
+import { NeighborhoodGuide } from "./NeighborhoodGuide";
+import { NeighborhoodFaq } from "./NeighborhoodFaq";
 import { hendersonAreas } from "@/lib/site-config";
-import { webPageJsonLd } from "@/lib/json-ld";
+import { getNeighborhoodStory, type NeighborhoodStory } from "@/lib/neighborhood-stories";
+import { neighborhoodStoryJsonLd } from "@/lib/story-schema";
 
 type NeighborhoodOpenHousePageProps = {
-  slug: string;
+  slug: NeighborhoodStory["slug"];
   title: string;
-  description: string;
   intro: string;
   touringTips: string[];
 };
@@ -15,16 +17,15 @@ type NeighborhoodOpenHousePageProps = {
 export function NeighborhoodOpenHousePage({
   slug,
   title,
-  description,
   intro,
   touringTips,
 }: NeighborhoodOpenHousePageProps) {
   const area = hendersonAreas.find((a) => a.slug === slug);
-  const path = `/neighborhoods/${slug}`;
+  const story = getNeighborhoodStory(slug);
 
   return (
     <PageShell
-      extraJsonLd={webPageJsonLd(path, title, description)}
+      extraJsonLd={neighborhoodStoryJsonLd(story, title)}
       includeGlobalSchema={false}
     >
       <div className="container mx-auto px-4 pb-16 max-w-4xl">
@@ -36,6 +37,8 @@ export function NeighborhoodOpenHousePage({
             {area.blurb}
           </p>
         )}
+
+        <NeighborhoodGuide story={story} />
 
         <section className="mb-10">
           <h2 className="text-2xl font-bold text-slate-900 mb-4">Live listings</h2>
@@ -54,6 +57,8 @@ export function NeighborhoodOpenHousePage({
             ))}
           </ul>
         </section>
+
+        <NeighborhoodFaq story={story} />
 
         <p className="text-slate-600">
           Planning a multi-stop route? Read{" "}

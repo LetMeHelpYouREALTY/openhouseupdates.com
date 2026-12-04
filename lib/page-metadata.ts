@@ -6,6 +6,8 @@ type PageMetaInput = {
   description: string;
   path: string;
   keywords?: string[];
+  /** Extra <meta name> tags, e.g. geo.* for location pages. */
+  other?: Record<string, string>;
 };
 
 export function pageMetadata({
@@ -13,6 +15,7 @@ export function pageMetadata({
   description,
   path,
   keywords = [],
+  other,
 }: PageMetaInput): Metadata {
   const canonical = getCanonicalUrl(path);
   return {
@@ -26,5 +29,6 @@ export function pageMetadata({
       url: canonical,
       type: "website",
     },
+    ...(other ? { other } : {}),
   };
 }
