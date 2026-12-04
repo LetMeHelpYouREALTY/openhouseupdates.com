@@ -27,8 +27,7 @@ export function NeighborhoodGuide({ story }: NeighborhoodGuideProps) {
         {story.summary}
       </p>
       <p className="text-sm text-slate-500 mb-6">
-        Written by {agentInfo.name}, {agentInfo.title} (Nevada license {agentInfo.license}). Last
-        updated <time dateTime={STORIES_LAST_UPDATED}>{updatedLabel}</time>.
+        Written by {agentInfo.name}, {agentInfo.title}. Last updated <time dateTime={STORIES_LAST_UPDATED}>{updatedLabel}</time>.
       </p>
 
       <ol className="space-y-4 mb-6">

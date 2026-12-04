@@ -1,9 +1,9 @@
 import { PageShell } from "@/components/site/PageShell";
 import CalendlyWidget from "@/components/calendly/CalendlyWidget";
 import { LeadCaptureForm } from "@/components/forms/LeadCaptureForm";
-import { agentInfo, officeInfo, siteConfig } from "@/lib/site-config";
+import { agentInfo, siteConfig } from "@/lib/site-config";
 import { pageMetadata } from "@/lib/page-metadata";
-import { MapPin, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 
 export const metadata = pageMetadata({
   title: "Contact Dr. Jan Duffy | Henderson Open Houses",
@@ -39,10 +39,6 @@ export default function ContactPage() {
             <CalendlyWidget url={siteConfig.calendlyUrl} />
             <div className="mt-8 space-y-4 text-slate-700">
               <p className="font-semibold text-slate-900">{agentInfo.name}</p>
-              <p className="flex items-start gap-2">
-                <MapPin className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
-                <span>{officeInfo.address.full}</span>
-              </p>
               <p className="flex items-center gap-2">
                 <Mail className="h-5 w-5 text-blue-600 shrink-0" />
                 <a href={`mailto:${agentInfo.email}`} className="text-blue-600 hover:underline">
