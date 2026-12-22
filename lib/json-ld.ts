@@ -40,16 +40,9 @@ export function localBusinessJsonLd() {
     image: `${getSiteUrl()}/images/agent/dr-jan-duffy.jpg`,
     address: {
       "@type": "PostalAddress",
-      streetAddress: officeInfo.address.street,
       addressLocality: officeInfo.address.city,
       addressRegion: officeInfo.address.state,
-      postalCode: officeInfo.address.zip,
       addressCountry: "US",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: officeInfo.coordinates.lat,
-      longitude: officeInfo.coordinates.lng,
     },
   };
   const phone = getPhoneDisplay();

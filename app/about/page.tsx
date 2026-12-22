@@ -23,7 +23,7 @@ export default function AboutPage() {
         </p>
         <p className="text-slate-700 mb-6">
           Dr. Duffy helps you compare listings, confirm open-house times, and line up private
-          showings when public hours do not fit your schedule. Office address: {officeInfo.address.full}.
+          showings when public hours do not fit your schedule.
         </p>
         <Link href="/contact" className="text-blue-600 font-medium hover:underline">
           Contact &amp; schedule a showing →

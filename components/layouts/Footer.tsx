@@ -53,7 +53,6 @@ export default function Footer() {
           <p className="text-sm">{agentInfo.title}</p>
           <p className="text-sm">Nevada license {agentInfo.license}</p>
           <p className="text-sm mt-2">{officeInfo.name}</p>
-          <p className="text-sm mt-2">{officeInfo.address.full}</p>
           <p className="text-sm mt-2">
             <Link href="/contact" className="text-blue-400 hover:underline">
               Contact form &amp; scheduling
