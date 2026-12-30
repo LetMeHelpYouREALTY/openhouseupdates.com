@@ -50,7 +50,7 @@ export const hendersonAreas = [
     name: "Green Valley",
     slug: "green-valley",
     blurb:
-      "Established Henderson areas including Green Valley Ranch and surrounding villages—mature landscaping, parks, and retail near The District at Green Valley Ranch.",
+      "Henderson areas including Green Valley Ranch and surrounding villages—mature landscaping, parks, and retail near The District at Green Valley Ranch.",
   },
   {
     name: "Anthem",
